@@ -6,8 +6,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <EnableDefaultPageItems>false</EnableDefaultPageItems>
     <AssemblyName>AmericasLauncherDevUpdater</AssemblyName>
     <RootNamespace>AmericasLauncher</RootNamespace>
     <Version>1.0.0</Version>
@@ -15,10 +13,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ApplicationDefinition Include="App.xaml" />
+    <Compile Remove="**\*.cs" />
     <Compile Include="App.xaml.cs" />
-    <Page Include="MainWindow.xaml" />
     <Compile Include="MainWindow.xaml.cs" />
+    <Page Remove="**\*.xaml" />
+    <Page Include="MainWindow.xaml" />
   </ItemGroup>
 
 </Project>
