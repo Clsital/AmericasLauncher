@@ -6,29 +6,19 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <AssemblyName>AmericasLauncher</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <AssemblyName>AmericasLauncherDevUpdater</AssemblyName>
     <RootNamespace>AmericasLauncher</RootNamespace>
-    <Version>2.5.1</Version>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>1.0.0</Version>
     <ApplicationIcon>assets\americas-logo.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DiscordRichPresence" Version="1.2.1.24" />
-    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="Data\runners.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <!-- A built-in copy of the runner list: used (and written back to Data) when Data\runners.json is missing or broken. -->
-    <EmbeddedResource Include="Data\runners.json" LogicalName="Data/runners.json" />
-    <!-- Every release note is shown in Home > Release Notes. -->
-    <EmbeddedResource Include="..\..\release-notes\v*.md" LogicalName="relnotes/%(Filename)%(Extension)" />
-    <Resource Include="assets\logo.png" />
-    <Resource Include="assets\background.jpg" />
-    <Resource Include="assets\americas-logo.ico" />
+    <ApplicationDefinition Include="App.xaml" />
+    <Compile Include="App.xaml.cs" />
+    <Page Include="MainWindow.xaml" />
+    <Compile Include="MainWindow.xaml.cs" />
   </ItemGroup>
 
 </Project>
