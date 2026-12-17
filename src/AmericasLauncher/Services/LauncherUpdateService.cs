@@ -330,6 +330,36 @@ public sealed class LauncherUpdateService
     /// Downloads the release zip, checks it (size, SHA-256), swaps the files in place and starts the new version.
     /// The caller shuts the launcher down when this returns. On any failure the old version stays as it was.
     /// </summary>
+    /// <summary>
+    /// The Dev build comes through nightly.link, which answers 502/503/504 now and then while it fetches the artifact.
+    /// Those answers are retried a few times with a growing pause; any other answer is returned as it is.
+    /// </summary>
+    private static async Task<HttpResponseMessage> GetDownloadWithRetryAsync(string url, Action<string> onStatus, CancellationToken ct)
+    {
+        if (url != DevArtifactZipUrl)
+            return await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+
+        const int attempts = 4;
+        for (var attempt = 1; ; attempt++)
+        {
+            HttpResponseMessage? resp = null;
+            try
+            {
+                resp = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+                var busy = resp.StatusCode is HttpStatusCode.BadGateway or HttpStatusCode.ServiceUnavailable or HttpStatusCode.GatewayTimeout;
+                if (!busy || attempt == attempts) return resp;
+                LogProblem($"dev download: nightly.link answered {(int)resp.StatusCode}, attempt {attempt} of {attempts}");
+            }
+            catch (HttpRequestException ex) when (attempt < attempts && !ct.IsCancellationRequested)
+            {
+                LogProblem($"dev download: request failed ({ex.Message}), attempt {attempt} of {attempts}");
+            }
+            resp?.Dispose();
+            onStatus($"Download server is busy, retrying ({attempt + 1} of {attempts})...");
+            await Task.Delay(TimeSpan.FromSeconds(3 * attempt * attempt), ct);
+        }
+    }
+
     public async Task DownloadAndApplyUpdateAsync(LauncherUpdateResult release, Action<string> onStatus, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(release.DownloadUrl))
@@ -341,7 +371,7 @@ public sealed class LauncherUpdateService
         var zip = Path.Combine(work, "update.zip");
 
         onStatus("Downloading update...");
-        using (var resp = await Http.GetAsync(release.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct))
+        using (var resp = await GetDownloadWithRetryAsync(release.DownloadUrl, onStatus, ct))
         {
             resp.EnsureSuccessStatusCode();
             var total = resp.Content.Headers.ContentLength ?? release.AssetSize;
