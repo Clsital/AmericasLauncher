@@ -1,6 +1,7 @@
 using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Text.Json;
 using System.Windows;
 
@@ -90,6 +91,25 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>
+    /// nightly.link answers 500/502/503/504 now and then, most often after several downloads in a row. Those answers
+    /// are tried again a few times with a growing pause; any other answer is returned as it is.
+    /// </summary>
+    private static async Task<HttpResponseMessage> GetDownloadAsync(string url, Action<string> onStatus)
+    {
+        const int attempts = 4;
+        for (var attempt = 1; ; attempt++)
+        {
+            var resp = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+            var busy = resp.StatusCode is System.Net.HttpStatusCode.InternalServerError or System.Net.HttpStatusCode.BadGateway
+                or System.Net.HttpStatusCode.ServiceUnavailable or System.Net.HttpStatusCode.GatewayTimeout;
+            if (!busy || attempt == attempts) return resp;
+            resp.Dispose();
+            onStatus($"Download server answered {(int)resp.StatusCode}, retrying ({attempt + 1} of {attempts})...");
+            await Task.Delay(TimeSpan.FromSeconds(3 * attempt * attempt));
+        }
+    }
+
     private async void Update_Click(object sender, RoutedEventArgs e)
     {
         CheckButton.IsEnabled = false;
@@ -104,9 +124,12 @@ public partial class MainWindow : Window
             if (File.Exists(tempZip)) File.Delete(tempZip);
             if (Directory.Exists(tempExtract)) Directory.Delete(tempExtract, recursive: true);
 
-            using (var resp = await Http.GetAsync(DevArtifactZipUrl, HttpCompletionOption.ResponseHeadersRead))
+            using (var resp = await GetDownloadAsync(DevArtifactZipUrl, s => StatusText.Text = s))
             {
-                resp.EnsureSuccessStatusCode();
+                if (!resp.IsSuccessStatusCode)
+                    throw new HttpRequestException(
+                        $"The download server (nightly.link) answered {(int)resp.StatusCode} several times in a row. " +
+                        "Its artifact cache may be busy. Try again in a few minutes.", null, resp.StatusCode);
                 await using var fs = File.Create(tempZip);
                 await resp.Content.CopyToAsync(fs);
             }
