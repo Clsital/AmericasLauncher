@@ -44,6 +44,7 @@ public sealed class LauncherUpdateService
 
     private const string Repo = "isaac-btw/AmericasLauncher";
     private const string MainActionsApi = $"https://api.github.com/repos/{Repo}/actions/runs?branch=main&status=success&per_page=1";
+    private const string NightlyPrefix = $"https://nightly.link/{Repo}/";
     private const string DevArtifactZipUrl = $"https://nightly.link/{Repo}/workflows/build/main/AmericasLauncher-win-x64.zip";
     private static string DevCommitFilePath => Path.Combine(DataDir, "dev-commit.txt");
     private static string? _pendingDevSha;
@@ -336,7 +337,7 @@ public sealed class LauncherUpdateService
     /// </summary>
     private static async Task<HttpResponseMessage> GetDownloadWithRetryAsync(string url, Action<string> onStatus, CancellationToken ct)
     {
-        if (url != DevArtifactZipUrl)
+        if (!url.StartsWith(NightlyPrefix, StringComparison.Ordinal))
             return await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
 
         const int attempts = 4;
@@ -346,7 +347,8 @@ public sealed class LauncherUpdateService
             try
             {
                 resp = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
-                var busy = resp.StatusCode is HttpStatusCode.BadGateway or HttpStatusCode.ServiceUnavailable or HttpStatusCode.GatewayTimeout;
+                var busy = resp.StatusCode is HttpStatusCode.InternalServerError or HttpStatusCode.BadGateway
+                    or HttpStatusCode.ServiceUnavailable or HttpStatusCode.GatewayTimeout;
                 if (!busy || attempt == attempts) return resp;
                 LogProblem($"dev download: nightly.link answered {(int)resp.StatusCode}, attempt {attempt} of {attempts}");
             }
@@ -373,6 +375,10 @@ public sealed class LauncherUpdateService
         onStatus("Downloading update...");
         using (var resp = await GetDownloadWithRetryAsync(release.DownloadUrl, onStatus, ct))
         {
+            if (!resp.IsSuccessStatusCode && release.DownloadUrl.StartsWith(NightlyPrefix, StringComparison.Ordinal))
+                throw new HttpRequestException(
+                    $"The Dev download server (nightly.link) answered {(int)resp.StatusCode} several times in a row. " +
+                    "Its artifact cache may be busy. Try again in a few minutes.", null, resp.StatusCode);
             resp.EnsureSuccessStatusCode();
             var total = resp.Content.Headers.ContentLength ?? release.AssetSize;
             await using var source = await resp.Content.ReadAsStreamAsync(ct);
