@@ -2312,5 +2312,48 @@ A zip keeps its own layout: a mods folder inside it goes here, anything else goe
 Launcher settings ||| 启动器设置
 The version you have, when the launcher looks for a new one, where the game is, and the launch options of each runner. ||| 你当前的版本、启动器何时检查新版本、游戏的位置，以及每个运行器的启动选项。
 When on, the launcher opens filling the screen every time it starts. Turn it off to open it in a normal window. ||| 开启后，启动器每次启动时都会全屏打开。关闭后则以普通窗口打开。
+# Text added since v3.4.8: the Mods page groups, the Shortcut button, the build commit,
+# and the messages of PandaMart, ViceX, x3GPS and Larp More Better.
+Shortcut ||| 快捷方式
+Create a Desktop or Start menu shortcut that starts the game with this runner. ||| 创建一个桌面或开始菜单快捷方式，用于通过此运行器启动游戏。
+Create a Desktop or Start menu shortcut that starts the game with this CNF version and console. ||| 创建一个桌面或开始菜单快捷方式，用于通过此 CNF 版本和主机类型启动游戏。
+Trainers ||| Trainer
+Game Extension and Fix ||| 游戏扩展与修复
+World Smith Trainer VI adds a trainer menu with options you switch on from inside the game. Installs worldsmith.dll ||| World Smith Trainer VI 会添加一个 Trainer 菜单，其中的选项可以在游戏内开启。会安装 worldsmith.dll
+Works with: {0} ||| 适用于：{0}
+Leonida Exchange is a trading mod for the game. Install adds it to the runner you choose, Update moves installed copies to the newest release, and Delete removes it again. GitHub opens the project page with its source, release notes and bug reports. ||| Leonida Exchange 是游戏的一个交易模组。“安装”会将其添加到你选择的运行器，“更新”会将已安装的副本升级到最新版本，“删除”会将其移除。GitHub 会打开项目页面，其中包含源码、更新日志和问题报告。
+Shop mod ||| 商店模组
+PandaMart adds a shop to VODKA's story mode. Its phone app sells cars, homes, businesses, boats and furniture from the Pandakea catalog. It works offline, in story mode only. ||| PandaMart 为 VODKA 的故事模式添加了一家商店。它的手机应用出售 Pandakea 目录中的汽车、住宅、企业、船只和家具。可离线使用，仅限故事模式。
+Trainer and Online Co-Op menu for DirectX 12 runners. Spawn vehicles and characters, change player and world options, and play together online in co-op sessions. Install asks which runner it is for. ||| 适用于 DirectX 12 运行器的 Trainer 和在线合作菜单。生成载具和角色，更改玩家和世界选项，并在合作会话中一起在线游玩。安装时会询问用于哪个运行器。
+Character editor: change your character's looks in the game, such as body, face and outfit. Install asks which runner it is for. ||| 角色编辑器：在游戏中更改角色的外观，例如体型、面部和服装。安装时会询问用于哪个运行器。
+Mods for VIctory and the larp runners ||| 适用于 VIctory 和 larp 运行器的模组
+Remove the ViceX files (only the ones ViceX added) ||| 移除 ViceX 文件（仅限 ViceX 添加的文件）
+ViceX is a mod pack from the DracoZs/ViceX project. Install copies its mods folder into the runner you choose: Vodka, Vodka-RDNA, Larpcity or Darner. Check for updates compares your copy with the newest vX.Y.Z release, and the trash button removes only the files the launcher copied. Key: F4. ||| ViceX 是来自 DracoZs/ViceX 项目的一个模组合集。“安装”会将其 mods 文件夹复制到你选择的运行器中：Vodka、Vodka-RDNA、Larpcity 或 Darner。“检查更新”会将你的副本与最新的 vX.Y.Z 版本比较，垃圾桶按钮只会移除启动器复制过来的文件。按键：F4。
+In-game GPS routing and minimap zoom ||| 游戏内 GPS 路线规划与小地图缩放
+Remove x3GPS.dll (only the copy the launcher made) ||| 移除 x3GPS.dll（仅限启动器创建的那份副本）
+x3GPS improves the in-game GPS. Its route takes sensible roads, including wrong-way roads, and heads for the better side of the pin. It plans by shortest distance rather than quickest, and lets you set the minimap zoom. Key: Home opens and closes its menu. Works on game build 1.0.2.1 only. ||| x3GPS 改进了游戏内的 GPS。它的路线会走合理的道路（包括逆行的单行道），并前往图钉更合适的一侧。它按最短距离而不是最快时间来规划路线，并允许你设置小地图缩放。按键：Home 打开和关闭其菜单。仅适用于游戏版本 1.0.2.1。
+Gameplay mod for VIctory, darner and the larp runners: it changes how the game plays. Install asks which runner it is for. ||| 适用于 VIctory、darner 和 larp 运行器的游戏玩法模组：它会改变游戏的玩法。安装时会询问用于哪个运行器。
+Copy ||| 复制
+Build commit ||| 构建提交号
+Could not determine the launcher executable path. ||| 无法确定启动器可执行文件的路径。
+Choose the Desktop, the Start menu or both. ||| 请选择桌面、开始菜单，或两者都要。
+Install Vodka first. PandaMart goes into the mods folder beside vodka.exe. ||| 请先安装 Vodka。PandaMart 需要放到 vodka.exe 旁边的模组文件夹中。
+Close the game first, then install PandaMart. ||| 请先关闭游戏，然后再安装 PandaMart。
+GitHub gave no SHA-256 digest for this PandaMart download, so it cannot be checked. Install it anyway? ||| GitHub 没有提供此 PandaMart 下载的 SHA-256 摘要，因此无法校验。仍要安装吗？
+Close the game first, then remove PandaMart. ||| 请先关闭游戏，然后再移除 PandaMart。
+ViceX is not installed for any runner. ||| ViceX 未为任何运行器安装。
+Remove ViceX ||| 移除 ViceX
+{0} is not installed yet. Install it first, then install ViceX. ||| {0} 尚未安装。请先安装它，然后再安装 ViceX。
+Remove the ViceX files from {0}? ||| 移除 {0} 中的 ViceX 文件？
+Only the files ViceX added are deleted. Your other mods stay. ||| 只会删除 ViceX 添加的文件。你的其他模组会保留。
+x3GPS is not installed for any runner. ||| x3GPS 未为任何运行器安装。
+Remove x3GPS ||| 移除 x3GPS
+{0} is not installed yet. Install it first, then install x3GPS. ||| {0} 尚未安装。请先安装它，然后再安装 x3GPS。
+Remove x3GPS from {0}? ||| 从 {0} 中移除 x3GPS？
+Only x3GPS.dll is deleted. Your other mods stay. ||| 只会删除 x3GPS.dll。你的其他模组会保留。
+Wait until LMB has finished. ||| 请等待 LMB 完成。
+The game's settings file is not there yet. Run Configure and start the game once. ||| 游戏的设置文件还不存在。请先运行 Configure 并启动一次游戏。
+Set your Game Folder in the launcher settings first. ||| 请先在启动器设置中设置游戏文件夹。
+Install Larp More Better first. ||| 请先安装 Larp More Better。
 """;
 }
